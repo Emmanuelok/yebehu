@@ -1,0 +1,1 @@
+CREATE INDEX `audit_actor_time` ON `audits` (`actor_id`,`created_at`);

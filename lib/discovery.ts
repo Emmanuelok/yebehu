@@ -1,0 +1,16 @@
+import type { Market,Category } from './types';
+export const categoryNotes:Record<string,string>={Economy:'The cedi, prices and the Ghanaian economy.',Sports:'Black Stars, local rivalries and the world stage.',Music:'The artists, awards and records shaping the sound.',Entertainment:'Film, television and the moments everyone follows.',Culture:'Celebrations, cultural milestones and creative life.',Politics:'Elections, public decisions and national priorities.',Technology:'Connectivity, digital services and what comes next.',Agriculture:'Cocoa, food production and rural livelihoods.',Climate:'Weather, resilience and our changing environment.',Infrastructure:'The projects connecting communities.',Education:'Schools, examinations and academic competition.',Health:'Public health, access and national outcomes.',Business:'Companies, trade and the next growth story.',Energy:'Power, fuel and the energy transition.',Transport:'Aviation, ports and moving around Ghana.',Tourism:'Destinations, visitors and December in Ghana.','Social Media':'Creators and measurable digital milestones.'};
+export type Collection={id:string;title:string;subtitle:string;categories:Category[];keywords?:string[];color:string;icon:string};
+export const collections:Collection[]=[
+{id:'everyday-ghana',title:'The cost of living',subtitle:'What changes the household budget?',categories:['Economy','Energy','Transport','Agriculture'],keywords:['inflation','tariff','fuel','food','price','cedi','transport'],color:'#eab95d',icon:'wallet'},
+{id:'touchline',title:'Beyond the touchline',subtitle:'Ghana football and the global game.',categories:['Sports'],color:'#a6e781',icon:'trophy'},
+{id:'the-culture',title:'The culture moves',subtitle:'Music, screen, creators and awards.',categories:['Music','Entertainment','Culture','Social Media'],color:'#cca7ed',icon:'music'},
+{id:'ghana-digital',title:'A more connected Ghana',subtitle:'Mobile money, networks and technology.',categories:['Technology','Business'],keywords:['mobile','digital','internet','data','5g','telecom','fintech'],color:'#8bcbe7',icon:'wifi'},
+{id:'next-generation',title:'The next generation',subtitle:'Education, science and young talent.',categories:['Education'],color:'#f2b4a8',icon:'book'},
+{id:'december',title:'December & beyond',subtitle:'Festivals, tourism and the homecoming.',categories:['Tourism','Culture'],color:'#eebd76',icon:'plane'},
+{id:'national-agenda',title:'The national agenda',subtitle:'Decisions shaping Ghana’s future.',categories:['Politics','Infrastructure','Health'],color:'#adc0e8',icon:'landmark'},
+{id:'green-ghana',title:'Land, food & energy',subtitle:'The resources that keep Ghana moving.',categories:['Agriculture','Climate','Energy'],color:'#aed4ad',icon:'leaf'},
+];
+export function inCollection(m:Market,c:Collection){return c.categories.includes(m.category)&&(!c.keywords||c.keywords.some(k=>(m.title+' '+m.topic+' '+m.tags.join(' ')).toLowerCase().includes(k)));}
+export function marketRegion(m:Market){return m.region||'Ghana';}
+export function timeRemaining(close:string){const d=Date.parse(close)-Date.now();if(d<=0)return 'Closed';if(d<86400000)return Math.max(1,Math.ceil(d/3600000))+'h left';const days=Math.ceil(d/86400000);return days<31?days+'d left':new Date(close).toLocaleDateString('en-GB',{month:'short',year:'numeric',timeZone:'UTC'});}

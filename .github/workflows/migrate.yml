@@ -1,0 +1,31 @@
+name: Migrate deployment database
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Target database environment
+        type: choice
+        required: true
+        options: [preview, production]
+permissions:
+  contents: read
+concurrency:
+  group: database-${{ inputs.environment }}
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: ${{ inputs.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run db:migrate:vercel
+        env:
+          TURSO_DATABASE_URL: ${{ secrets.TURSO_DATABASE_URL }}
+          TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
