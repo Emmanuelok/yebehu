@@ -5,6 +5,7 @@ import './exchange.css';
 import './refinement.css';
 import './workspace.css';
 import './intelligence.css';
+import './signin.css';
 import {Platform} from './platform';
 import {initialState} from '@/lib/initial';
 export const dynamic='force-dynamic';

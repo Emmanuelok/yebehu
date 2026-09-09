@@ -9,7 +9,7 @@ const root = new URL('../', import.meta.url).pathname;
 const output = new URL('../.sites-runtime/catalogue-tests/render.mjs', import.meta.url);
 await mkdir(new URL('.', output), { recursive: true });
 await build({
-  stdin: { contents: "export {Platform} from './app/platform'; export {Discover,TopicDirectory,MarketCalendar} from './app/discovery'; export {default as MarketDetail} from './app/market-detail'; export {catalogueState,matchesMarketStatus,isFeaturedCandidate} from './lib/catalogue';", resolveDir: root, loader: 'ts' },
+  stdin: { contents: "export {Platform} from './app/platform'; export {Discover,TopicDirectory,MarketCalendar} from './app/discovery'; export {default as MarketDetail} from './app/market-detail'; export {catalogueState,matchesMarketStatus,isFeaturedCandidate} from './lib/catalogue'; export {SignInPanel,authErrorMessage} from './app/signin/signin-panel';", resolveDir: root, loader: 'ts' },
   outfile: output.pathname, bundle: true, platform: 'node', format: 'esm', packages: 'external', jsx: 'automatic',
   plugins: [{ name: 'next-server-render', setup(b) {
     b.onResolve({ filter: /^next\/(link|navigation)$/ }, args => ({ path: args.path, namespace: 'next-test' }));
@@ -18,9 +18,27 @@ await build({
       : "export const usePathname=()=>'/'; export const useSearchParams=()=>new URLSearchParams(); export const useRouter=()=>({push(){},replace(){}});" }));
   } }],
 });
-const { Platform, Discover, TopicDirectory, MarketDetail, catalogueState, matchesMarketStatus, isFeaturedCandidate } = await import(output);
+const { Platform, Discover, TopicDirectory, MarketDetail, catalogueState, matchesMarketStatus, isFeaturedCandidate, SignInPanel, authErrorMessage } = await import(output);
 const data = catalogueState(null, Date.parse('2026-09-09T00:00:00Z'));
 const render = (component, props = {}, initial = data) => renderToStaticMarkup(React.createElement(Platform, { initial }, React.createElement(component, props)));
+
+test('sign-in offers provider POST forms and honest unavailable, error and signed-in states', () => {
+  const options = { csrf: true, privateAccess: true, providers: [{ id: 'google', name: 'Google', description: 'Gmail or Google Workspace', path: '/api/auth/signin/google' }, { id: 'microsoft-entra-id', name: 'Microsoft', description: 'Outlook, Hotmail, work or school', path: '/api/auth/signin/microsoft-entra-id' }] };
+  const html = render(SignInPanel, { options, callbackUrl: '/research?market=ghana-inflation', viewer: null });
+  assert.match(html, /Continue with Google/);
+  assert.match(html, /Continue with Microsoft/);
+  assert.match(html, /Outlook, Hotmail, work or school/);
+  assert.equal((html.match(/method="post"/g) ?? []).length, 2);
+  assert.match(html, /name="csrfToken"/);
+  assert.match(html, /disabled=""/);
+  assert.match(html, /invitation only/);
+  const unavailable = render(SignInPanel, { options: { ...options, providers: [] }, callbackUrl: '/', viewer: null });
+  assert.match(unavailable, /Account sign-in is being connected/);
+  assert.doesNotMatch(unavailable, /Continue with Google/);
+  assert.match(render(SignInPanel, { options, callbackUrl: '/research', viewer: { name: 'Ama Mensah' } }), /Welcome back, Ama/);
+  assert.doesNotMatch(authErrorMessage('<script>untrusted</script>'), /untrusted/);
+  assert.match(authErrorMessage('AccessDenied'), /invited account/);
+});
 
 test('first-load service failure keeps the approved photo hero and full catalogue', () => {
   const html = render(Discover);

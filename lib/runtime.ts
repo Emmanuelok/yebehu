@@ -2,6 +2,11 @@
 import { env } from 'cloudflare:workers';
 import { headers } from 'next/headers';
 import type { Database } from './server';
+import type { AuthenticationOptions } from './auth-types';
+
+export function runtimeAuthentication(): AuthenticationOptions {
+  return { providers: [{ id: 'chatgpt', name: 'ChatGPT', description: 'Your workspace account', path: '/signin-with-chatgpt' }], csrf: false, privateAccess: true };
+}
 
 export function runtimeDatabase(): Database {
   if (!env.DB) throw new Error('Forecast service is temporarily unavailable.');

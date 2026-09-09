@@ -1,7 +1,7 @@
 import { createClient } from '@libsql/client/web';
 import { adaptLibsql } from './database';
 import type { Database } from '../../lib/server';
-export { runtimeIdentity, handleAuthRequest } from './auth';
+export { runtimeIdentity, handleAuthRequest, runtimeAuthentication } from './auth';
 
 let database: Database | undefined;
 export function runtimeDatabase(): Database {

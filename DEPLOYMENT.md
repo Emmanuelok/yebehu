@@ -2,13 +2,15 @@
 
 The repository contains the complete application, local photos/fonts, tests, database schema and all six SQL migrations. Vercel runs native Next.js. The original Sites release continues to use Vinext, D1 and native ChatGPT sign-in. Both targets share the same product code and database rules.
 
+For the existing production project, follow [BACKEND_SETUP.md](./BACKEND_SETUP.md): it provides the exact Google and Microsoft registrations, protected secret names, and the **Connect backend and sign-in** workflow that migrates, configures, deploys and checks the backend.
+
 ## Infrastructure
 
 | Component | Vercel deployment |
 | --- | --- |
 | Application | Next.js 16 / React 19, Node 22, Paris function region |
 | Durable database | A remote **libSQL** database in Turso, using encrypted HTTP transport |
-| Sign-in | Auth.js, Google and/or GitHub OAuth, encrypted secure session cookies |
+| Sign-in | Auth.js, Google, Microsoft/Outlook and optional GitHub OAuth, encrypted secure session cookies |
 | Membership | Explicit member allowlists by default |
 | Administration | Immutable provider subject IDs in `ADMIN_USER_IDS` |
 | Verification | `.github/workflows/ci.yml` on main and pull requests |
@@ -22,9 +24,9 @@ Choose a libSQL database, not the newer Turso engine, for this compatibility ada
 
 1. Import `Emmanuelok/yebehu` into the intended Vercel team. Use the repository root, Next.js preset, Node 22, `npm ci --no-audit --no-fund`, and `npm run build:vercel`. `vercel.json` supplies the commands. Connect the Git repository if the project was initially created through an API upload. Alternatively, create a GitHub environment called `infrastructure` with secret `VERCEL_TOKEN` and variable `VERCEL_TEAM_ID`, then run **Configure Vercel Git infrastructure**. That workflow creates a Git-linked project with deployment protection or reconciles build settings on an existing matching project; it refuses to repurpose a project linked elsewhere. The Vercel GitHub app must have access to this repository.
 2. Provision separate libSQL databases for **preview** and **production**. Add each environment's `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` to Vercel. Never point an unreviewed preview at production data.
-3. Create a Google OAuth web application and/or a GitHub OAuth application. Register `https://YOUR_DOMAIN/api/auth/callback/google` or `/api/auth/callback/github` respectively. Configure a separate OAuth application for a stable staging hostname; arbitrary PR hostnames require their own allowed callback strategy.
+3. Create Google and Microsoft OAuth web applications, with optional GitHub sign-in. Register `https://YOUR_DOMAIN/api/auth/callback/google`, `/api/auth/callback/microsoft-entra-id`, or `/api/auth/callback/github` respectively. Microsoft must accept organizational and personal accounts to support Outlook/Hotmail. Configure a separate OAuth application for a stable staging hostname; arbitrary PR hostnames require their own allowed callback strategy.
 4. Set `AUTH_SECRET` to a freshly generated secret of at least 32 characters. For example, generate it locally with `openssl rand -base64 32` and enter it directly in Vercel. Set provider IDs and secrets using `.env.example` as the list of variable names. Secrets stay out of Git.
-5. Set `APP_ACCESS_MODE=private`. Add invited Google members by **verified** email in `ALLOWED_EMAILS`, or add immutable `google:SUBJECT` / `github:NUMERIC_ID` values to `ALLOWED_USER_IDS`. GitHub emails do not grant membership. Add the intended administrator's immutable ID to `ADMIN_USER_IDS`; it also grants membership. `ADMIN_EMAILS` is used only by the original Sites runtime.
+5. Set `APP_ACCESS_MODE=private`. Add invited Google members by verified Gmail/Workspace email in `ALLOWED_EMAILS`, or add immutable `google:SUBJECT`, `github:NUMERIC_ID`, or `microsoft-entra-id:TENANT_UUID:SUBJECT` values to `ALLOWED_USER_IDS`. Microsoft and GitHub email claims do not grant membership. Add the intended administrator's immutable ID to `ADMIN_USER_IDS`; it also grants membership. `ADMIN_EMAILS` is used only by the original Sites runtime.
 6. Create GitHub environments named `preview` and `production`. Put the appropriate database URL/token in each environment's secrets. Run **Migrate deployment database** from the main branch, first for preview and then for production when ready. Alternatively, run `npm run db:migrate:vercel` locally with that environment securely loaded. Migrations are never run by an application request or normal build.
 7. Run `npm run check:deploy` with the intended environment loaded. Deploy from Vercel, check `/api/health`, and verify OAuth, a private notebook, a forecast, a practice order, its retry, and administration. A successful build alone does not prove the database and OAuth are configured.
 
@@ -49,7 +51,7 @@ npm run build:vercel
 
 `npm test` additionally builds the original Sites target and runs the shared UI primitive checks. Vercel adapter tests use real local libSQL, exercising rollback, statement ordering, duplicate receipts, schema replay and auth cookie verification. They do not simulate a remote outage/load test or an actual OAuth-provider callback. Secure authentication cookies require HTTPS for a full local OAuth session; do not disable cookie security for production.
 
-The native Next build intentionally works without credentials so code can be checked safely. An unconfigured deployment preserves all 114 editorial questions, the photo-led featured carousel, topics, collections, search, market briefs and rules in catalogue preview mode. It labels opening estimates, withholds live prices and account balances, and disables saving and sign-in until services are usable. A later outage after successful loading keeps the last confirmed account data instead. It is not an operational exchange until the above configuration is complete.
+The native Next build intentionally works without credentials so code can be checked safely. An unconfigured deployment preserves all 114 editorial questions, the photo-led featured carousel, topics, collections, search, market briefs and rules in catalogue preview mode. It labels opening estimates, withholds live prices and account balances, and disables saving until services are usable. The sign-in page lists only configured providers and explains when none are available. A later outage after successful loading keeps the last confirmed account data instead. It is not an operational exchange until the above configuration is complete.
 
 ## Product launch scope
 

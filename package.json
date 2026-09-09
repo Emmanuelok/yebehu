@@ -17,7 +17,7 @@
     "dev:vercel": "YEBEHU_DEPLOYMENT_TARGET=vercel next dev --webpack",
     "start:vercel": "next start",
     "typecheck": "tsc --noEmit",
-    "test:api": "node --test tests/forecast-api.test.mjs tests/workspace-api.test.mjs tests/vercel-runtime.test.mjs tests/catalogue-rendering.test.mjs",
+    "test:api": "node --test tests/forecast-api.test.mjs tests/workspace-api.test.mjs tests/vercel-runtime.test.mjs tests/catalogue-rendering.test.mjs tests/backend-setup.test.mjs",
     "db:migrate:vercel": "node scripts/migrate-libsql.mjs",
     "check:deploy": "node scripts/check-deploy-env.mjs"
   },
