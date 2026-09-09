@@ -153,3 +153,11 @@ body{font-weight:400;font-optical-sizing:auto;line-height:1.5}
 @media(prefers-reduced-motion:reduce){.showcase-photo img{transition:none}.showcase-photo:hover img{transform:none}}
 
 @media(max-width:360px){.topbar-inner{padding:0 14px;gap:10px}.topbar-right{gap:8px}.notification-button{width:30px}.showcase-photo{display:none}.showcase-body{grid-template-columns:1fr}.showcase-estimate small{max-width:none}.showcase-practice{font-size:11px}}
+
+/* Preserve the complete editorial experience when account services cannot load. */
+.service-error.catalogue-notice{background:#f1f7f4;color:#456958;border-bottom:1px solid #dfeae3}
+.catalogue-ticket{display:grid;gap:18px;padding:26px 22px}
+.catalogue-ticket h2{font-family:'Barlow Semi Condensed',Inter,sans-serif;font-size:1.5rem;line-height:1.25;margin:0}
+.catalogue-ticket p{color:#64716b;font-size:.925rem;line-height:1.7;margin:0}
+.catalogue-ticket .btn{width:100%;justify-content:center}
+.catalogue-ticket small{font-size:.8rem;line-height:1.6;color:#748079}

@@ -49,7 +49,7 @@ npm run build:vercel
 
 `npm test` additionally builds the original Sites target and runs the shared UI primitive checks. Vercel adapter tests use real local libSQL, exercising rollback, statement ordering, duplicate receipts, schema replay and auth cookie verification. They do not simulate a remote outage/load test or an actual OAuth-provider callback. Secure authentication cookies require HTTPS for a full local OAuth session; do not disable cookie security for production.
 
-The native Next build intentionally works without credentials so code can be checked safely. An unconfigured deployment displays the catalogue with the service unavailable and rejects sign-in/mutations. It is not an operational exchange until the above configuration is complete.
+The native Next build intentionally works without credentials so code can be checked safely. An unconfigured deployment preserves all 114 editorial questions, the photo-led featured carousel, topics, collections, search, market briefs and rules in catalogue preview mode. It labels opening estimates, withholds live prices and account balances, and disables saving and sign-in until services are usable. A later outage after successful loading keeps the last confirmed account data instead. It is not an operational exchange until the above configuration is complete.
 
 ## Product launch scope
 
