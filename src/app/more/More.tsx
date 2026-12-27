@@ -1,0 +1,9 @@
+'use client';
+import Link from 'next/link';
+import { n } from '@/lib/say';
+import { useMe } from '@/ui/me';
+import { Face } from '@/ui/parts';
+import { leave } from '@/ui/Header';
+const G = [['/duels', 'Duels', 'pink'], ['/combo', 'Combos', 'green'], ['/stands', 'Stands', 'blue'], ['/autopilots', 'Autopilots', 'sky'], ['/compare', 'Compare', 'orange'], ['/ideas', 'Ask a question', 'yellow']];
+export function More() { const { me } = useMe(); return <section className="paper" style={{ minHeight: '90svh' }}><div className="ink"><div className="wrap row" style={{ paddingBlock: 20 }}>{me ? <><Face p={me} size={54} /><span className="grow"><b className="d h3">{me.handle}</b><small style={{ display: 'block' }}>{n(me.worth)} cowries, row {me.seat_row}</small></span>{me.guest ? <Link className="btn yes" href="/in?new=1">Keep it</Link> : <Link className="btn white" href="/settings">Settings</Link>}</> : <><b className="d h3 grow">Take a seat</b><Link className="btn yes" href="/in?new=1">Join</Link><Link className="btn white" href="/in">Sign in</Link></>}</div></div>
+  <div className="moregrid">{G.map(([h, t, c]) => <Link key={h} href={h} className={c + ' d'}>{t}</Link>)}</div><div className="wrap list b" style={{ paddingBlock: 12 }}>{me && <Link className="row" href="/notes"><span className="grow">Notices</span>{me.unread > 0 && <span className="n" style={{ padding: '2px 9px' }}>{me.unread}</span>}</Link>}{me && !me.guest && <Link className="row" href={'/u/' + me.handle}>My public page</Link>}{me?.role === 'admin' && <Link className="row" href="/desk">The desk</Link>}{[['/how', 'How it works'], ['/fair', 'Fair play'], ['/rules', 'Rules'], ['/privacy', 'Privacy'], ['/developers', 'For developers']].map(([h, t]) => <Link key={h} className="row" href={h}>{t}</Link>)}{me && !me.guest && <button className="row b" style={{ width: '100%' }} onClick={leave}>Sign out</button>}</div></section>; }
