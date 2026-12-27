@@ -1,0 +1,30 @@
+'use client';
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { n } from '@/lib/say';
+import { auth } from '@/lib/auth';
+import { useGet } from '@/lib/api';
+import { useMe } from './me';
+import { Face, Flip, Icon, Sheet } from './parts';
+import type { Ev } from './Tile';
+import { lead, pct } from '@/lib/say';
+
+const MAIN = [['/questions', 'Questions'], ['/seat', 'My seat'], ['/leaders', 'Leaders'], ['/stands', 'Stands'], ['/duels', 'Duels'], ['/combo', 'Combos']], MORE = [['/autopilots', 'Autopilots'], ['/compare', 'Compare'], ['/ideas', 'Ask a question'], ['/how', 'How it works'], ['/developers', 'For developers']];
+function Menu({ label, children, className = '' }: { label: React.ReactNode; children: React.ReactNode; className?: string }) { const [open, set] = useState(false), r = useRef<HTMLDivElement>(null), path = usePathname(); useEffect(() => set(false), [path]); useEffect(() => { if (!open) return; const f = (e: Event) => { if (e instanceof KeyboardEvent ? e.key === 'Escape' : !r.current?.contains(e.target as Node)) set(false); }; addEventListener('pointerdown', f); addEventListener('keydown', f); return () => { removeEventListener('pointerdown', f); removeEventListener('keydown', f); }; }, [open]); return <div className={'menu ' + className} ref={r}><button aria-expanded={open} aria-haspopup="true" onClick={() => set(!open)}>{label}</button>{open && <div>{children}</div>}</div>; }
+function Find({ open, close }: { open: boolean; close: () => void }) {
+  const [q, set] = useState(''), [late, wait] = useState(''), router = useRouter(); useEffect(() => { const t = setTimeout(() => wait(q.trim()), 180); return () => clearTimeout(t); }, [q]); const { data } = useGet<Ev[]>(open && late.length > 1 ? '/questions?status=all&limit=8&q=' + encodeURIComponent(late) : null);
+  return <Sheet open={open} close={close} label="Search"><form onSubmit={(e) => { e.preventDefault(); close(); router.push('/questions?q=' + encodeURIComponent(q)); }}><label className="field"><span className="d h3">Find a question</span><input autoFocus value={q} onChange={(e) => set(e.target.value)} placeholder="Kotoko, cocoa, dumsor" type="search" /></label></form><div className="list" style={{ marginTop: 14 }}>{late.length > 1 && data?.map((e) => { const t = lead(e); return <Link key={e.id} href={'/q/' + e.slug} onClick={close} className="row"><span className="grow b">{e.short}</span><span className="d h4">{['open', 'paused'].includes(e.status) ? pct(t.chance) + '%' : 'Closed'}</span></Link>; })}{late.length > 1 && data?.length === 0 && <p>Nothing on that yet. <Link className="link" href="/ideas" onClick={close}>Ask for it</Link></p>}</div></Sheet>;
+}
+export async function leave() { await auth.signOut(); location.href = '/'; }
+export function Header() {
+  const { me } = useMe(), path = usePathname(), [find, setFind] = useState(false), at = (h: string) => (path === h || path.startsWith(h + '/') || (h === '/questions' && path.startsWith('/q/')) ? 'page' : undefined);
+  useEffect(() => { const f = (e: KeyboardEvent) => { if (e.key === '/' && !(e.target as HTMLElement).closest('input,textarea,select,dialog')) { e.preventDefault(); setFind(true); } }; addEventListener('keydown', f); return () => removeEventListener('keydown', f); }, []);
+  if (path.startsWith('/tv/')) return null;
+  return <><a className="skip" href="#main">Skip to the page</a><header className="roof"><Link className="d logo" href="/" aria-label="Yebehu, front page">yɛbɛhu</Link><nav aria-label="Main">{MAIN.map(([h, t]) => <Link key={h} href={h} aria-current={at(h)}>{t}</Link>)}<Menu label="More">{MORE.map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}</Menu></nav>
+    <div className="r"><button className="icon" onClick={() => setFind(true)} aria-label="Search"><Icon n="find" /></button>{me && <Link className="icon" href="/notes" aria-label={`Notices, ${me.unread} new`}><Icon n="bell" />{me.unread > 0 && <span className="dot">{me.unread > 99 ? '99' : me.unread}</span>}</Link>}
+      {me && <Link href="/seat" className="chip cow num" title="Free cowries"><Flip v={n(me.free)} /><span className="hide-s">cowries</span></Link>}
+      {me && !me.guest ? <Menu className="hide-s" label={<span className="chip me"><Face p={me} size={26} />{me.handle}</span>}><Link href="/seat">My seat</Link><Link href={'/u/' + me.handle}>My public page</Link><Link href="/settings">Settings</Link>{me.role === 'admin' && <Link href="/desk">The desk</Link>}<button onClick={leave}>Sign out</button></Menu> : <Link className="chip me" style={{ paddingLeft: 13 }} href={me ? '/in?new=1' : '/in'}>{me ? 'Keep my seat' : 'Sign in'}</Link>}</div></header>
+    <nav className="foot" aria-label="Main">{[['/', 'home', 'Home'], ['/questions', 'ask', 'Questions'], ['/seat', 'seat', 'My seat'], ['/leaders', 'top', 'Leaders'], ['/more', 'more', 'More']].map(([h, i, t]) => <Link key={h} href={h} aria-current={h === '/' ? (path === '/' ? 'page' : undefined) : at(h)}><Icon n={i} />{t}</Link>)}</nav><Find open={find} close={() => setFind(false)} /></>;
+}
+export function Foot() { const path = usePathname(); if (path.startsWith('/tv/') || path.startsWith('/q/') || path === '/in') return null; return <footer className="base"><div className="wrap"><p className="play"><span className="d h4">Play cowries only</span><span className="grow">They can’t be bought, cashed in or swapped for prizes.</span></p><div className="cols"><div><p className="d" style={{ fontSize: 64 }}>yɛbɛhu</p><p className="b">We shall see.</p></div><div><h3>Play</h3><Link href="/questions">Questions</Link><Link href="/combo">Combos</Link><Link href="/duels">Duels</Link><Link href="/autopilots">Autopilots</Link></div><div><h3>People</h3><Link href="/leaders">Leaders</Link><Link href="/stands">Stands</Link><Link href="/ideas">Ask a question</Link></div><div><h3>Know</h3><Link href="/how">How it works</Link><Link href="/fair">Fair play</Link><Link href="/rules">Rules</Link><Link href="/privacy">Privacy</Link><Link href="/developers">For developers</Link></div></div></div></footer>; }

@@ -33,6 +33,7 @@ on('GET', '/people/:handle', 'any', 'A person’s public record.', async (c) => 
 on('GET', '/log/check', 'any', 'Checks that the public log of results has not been changed.', verify);
 on('GET', '/duels/:code', 'any', 'A duel.', async (c) => { const d = await play.readDuel(c.params.code); if (!d) throw new Refuse('not_found', 'That duel isn’t here.'); return d; });
 on('POST', '/combo/price', 'any', 'What a combo would pay.', (c) => play.priceCombo(c.body.picks), 'picks: [{market, side}]');
+on('GET', '/hello', 'any', '', async (c) => (await import('./me.ts')).meOf(c.req.headers));
 // your own
 on('GET', '/me', 'read', 'Your cowries, shares and orders.', async (c) => ({ handle: c.user!.handle, ...(await reads.portfolio(c.me)) }));
 on('GET', '/me/ledger', 'read', 'Every cowry in and out.', (c) => reads.ledgerOf(c.me, 1000));
@@ -66,7 +67,7 @@ d('GET', '/desk', () => desk.overview()); d('POST', '/desk/questions', (c) => de
 d('POST', '/desk/questions/:id/result', (c) => propose(id(c.params.id), c.body.outcome, { note: String(c.body.note ?? ''), source_url: String(c.body.source_url ?? ''), quote: c.body.quote ? String(c.body.quote).slice(0, 600) : undefined }, { user: c.me }, Math.min(72, Math.max(1, Number(c.body.hours) || 12)))); d('POST', '/desk/disputes/:id', (c) => decide(c.me, id(c.params.id), !!c.body.uphold, String(c.body.reply ?? '')));
 d('POST', '/desk/ideas/:id', (c) => desk.answerIdea(id(c.params.id), c.body, c.me)); d('POST', '/desk/posts/:id', (c) => desk.moderate(id(c.params.id), c.body.hide ? String(c.body.hide).slice(0, 120) : null, c.me)); d('POST', '/desk/people/:handle', (c) => desk.freeze(c.params.handle, c.body.reason ? String(c.body.reason).slice(0, 200) : null, c.me)); d('POST', '/desk/flags/:id', (c) => run('update flags set status=$2 where id=$1', [id(c.params.id), c.body.status === 'acted' ? 'acted' : 'cleared'])); d('GET', '/desk/ai', () => ai.aiSpent()); d('POST', '/desk/ai/draft', (c) => ai.draft(c.me, String(c.body.idea ?? ''))); d('POST', '/desk/ai/result', (c) => ai.readResult(c.me, String(c.body.slug))); d('GET', '/desk/log', () => many('select a.seq, a.at, coalesce(p.handle, a.actor) actor, a.action, a.ref, a.data, a.hash from audit a left join profiles p on p.user_id=a.actor order by a.seq desc limit 200'));
 
-export const publicRoutes = () => R.filter((r) => ['any', 'read', 'trade'].includes(r.who)).map(({ m, p, who, say, fields }) => ({ method: m, path: '/api/v1' + p, who, say, fields }));
+export const publicRoutes = () => R.filter((r) => r.say && ['any', 'read', 'trade'].includes(r.who)).map(({ m, p, who, say, fields }) => ({ method: m, path: '/api/v1' + p, who, say, fields }));
 
 const find = (m: string, path: string) => { const a = path.split('/').filter(Boolean); for (const r of R) { if (r.m !== m) continue; const b = r.p.split('/').filter(Boolean); if (a.length !== b.length) continue; const params: Record<string, string> = {}; if (b.every((x, i) => (x[0] === ':' ? ((params[x.slice(1)] = decodeURIComponent(a[i])), true) : x === a[i]))) return { r, params }; } return null; };
 export const ip = (h: Headers) => h.get('x-real-ip') ?? h.get('x-forwarded-for')?.split(',')[0].trim() ?? 'local';
