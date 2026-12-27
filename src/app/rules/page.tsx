@@ -10,4 +10,4 @@ export default function Page() { const who = process.env.OPERATOR_NAME, mail = p
   ['What we may do', 'Pause a question, cancel one that turns out to be broken, hide a message, or stop an account that breaks these rules. We say why, and it goes in the log.'],
   ['What a price is', 'What players think, no more. It isn’t advice, a poll or a promise. Don’t bet real money, vote or make a business decision on it.'],
   ['If it breaks', 'We look after the site with care, but it can be slow, wrong or offline, and play cowries lost that way have no money value.'],
-  ['Who runs it', who ? `${who}.${mail ? ` Write to ${mail}.` : ''}` : 'The name and address of the owner go here before the site opens to the public.']]} />; }
+  ['Who runs it', who ? `${who}.${mail ? ` Write to ${mail}.` : ''}` : 'The owner’s name and an address to write to are being added here.']]} />; }

@@ -11,4 +11,4 @@ export default function Page() { const who = process.env.OPERATOR_NAME, mail = p
   ['Cookies', 'One, to keep you signed in. That’s all.'],
   ['How long', 'As long as you have an account. Notices go after four months. When you close your account, your details go. Trades stay in the books without your name, because someone else was on the other side.'],
   ['Your rights', <><p key="a">Ghana’s Data Protection Act lets you see, correct and remove what’s kept about you. You can <a className="link" href="/export/cowries.csv">download your cowries</a>, <Link className="link" href="/settings">change your details</Link> and <Link className="link" href="/settings?tab=leave">close your account</Link> yourself.</p></>],
-  ['Who to ask', who ? `${who}.${mail ? ` Write to ${mail}.` : ''}` : 'The name and address of the owner go here before the site opens to the public.']]} />; }
+  ['Who to ask', who ? `${who}.${mail ? ` Write to ${mail}.` : ''}` : 'The owner’s name and an address to write to are being added here.']]} />; }
