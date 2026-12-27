@@ -7,6 +7,7 @@ import { runFor } from './robots.ts';
 import { runSeries } from './series.ts';
 import { notify, push, pushReady } from './notify.ts';
 import { worthSql } from './people.ts';
+import { drop, filesReady, get, put } from './files.ts';
 
 type Job = { name: string; every: number; run: () => Promise<unknown> };
 export const JOBS: Job[] = [
@@ -23,6 +24,7 @@ export const JOBS: Job[] = [
       return run(`with r as (select p.user_id, percent_rank() over (order by w.worth - w.granted) k from profiles p join worth_days w on w.user_id=p.user_id and w.day=current_date where p.trades > 0 and not p.guest) update profiles p set seat_row = greatest(1, least(47, round(46 - 45 * r.k)))::int from r where r.user_id=p.user_id`); } },
   { name: 'fair play', every: 900, run: fairPlay },
   { name: 'limits', every: 600, run: () => run(`update profiles set settings = (settings - 'next_limit') || jsonb_build_object('daily_limit', settings->'next_limit'->'value') where settings ? 'next_limit' and (settings->'next_limit'->>'at')::timestamptz <= now()`) },
+  { name: 'storage check', every: 21600, run: async () => { if (!filesReady()) return 'off'; const b = Buffer.from('yebehu ' + new Date().toISOString()), f = await put('check', b, 'text/plain', { open: true, ext: 'txt' }), back = await get(f.key); await drop(f.key); if (!back || Buffer.from(back.body).toString() !== b.toString()) throw new Error('a stored file did not come back the same'); return 'ok'; } },
   { name: 'tidy', every: 3600, run: async () => { await run('delete from hits where slot < $1', [Math.floor(Date.now() / 1000) - 86400 * 2]); await run(`update duels set status='expired' where status='open' and expires_at < now()`); return run(`delete from notes where at < now() - interval '120 days'`); } },
 ];
 // Patterns a person should look at. Nothing here punishes anyone by itself.
