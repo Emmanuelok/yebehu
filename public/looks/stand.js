@@ -8,7 +8,7 @@ export class Stand{
     if(this.cache[name])return this.cache[name];
     const [buf,im,th]=await Promise.all([fetch(this.base+name+'.bin').then(r=>r.arrayBuffer()),load(this.base+name+'.webp'),load(this.base+name+'_t.webp')]);
     const d=new DataView(buf),n=d.getUint32(12,true),p={w:d.getUint16(4,true),h:d.getUint16(6,true),im,th,n,r:new Uint8Array(n),c:new Uint8Array(n),q:new Float32Array(n*8),s:new Float32Array(n)};
-    for(let i=0,o=16;i<n;i++,o+=19){p.r[i]=d.getUint8(o);p.c[i]=d.getUint8(o+1);for(let k=0;k<8;k++)p.q[i*8+k]=(d.getUint16(o+2+k*2,true)/65535*1.5-.25)*(k%2?p.h:p.w);p.s[i]=d.getUint8(o+18)/255}
+    for(let i=0,o=16;i<n;i++,o+=19){p.r[i]=d.getUint8(o);p.c[i]=d.getUint8(o+1);for(let k=0;k<8;k++)p.q[i*8+k]=(d.getUint16(o+2+k*2,true)/65535*1.5-.25)*(k%2?p.h:p.w);p.s[i]=d.getUint8(o+18)/255;const m=i*8,cx=(p.q[m]+p.q[m+2]+p.q[m+4]+p.q[m+6])/4,cy=(p.q[m+1]+p.q[m+3]+p.q[m+5]+p.q[m+7])/4;for(let k=0;k<8;k++)p.q[m+k]=k%2?cy+(p.q[m+k]-cy)*1.13:cx+(p.q[m+k]-cx)*1.06}
     // the block of seats that can be seen whole
     let r0=99,r1=0,c0=255,c1=0;for(let i=0;i<n;i++){const y=p.q[i*8+5],x=p.q[i*8],x2=p.q[i*8+2];if(y<p.h&&p.r[i]>=0){r0=Math.min(r0,p.r[i]);r1=Math.max(r1,p.r[i])}if(x>=0&&x2<=p.w){c0=Math.min(c0,p.c[i]);c1=Math.max(c1,p.c[i])}}
     Object.assign(p,{r0,r1,c0:c0,c1:c1});return this.cache[name]=p}
@@ -42,7 +42,7 @@ export class Stand{
       let up=0;if(wt<4.2){const d=(p.c[i]-wc)/4.2;up+=Math.exp(-d*d)*.62;s*=1+Math.exp(-d*d)*.12}
       for(const r of this.ripples){const t=(now-r[2])/1000,d=Math.hypot(p.c[i]-r[0],p.r[i]-r[1])-t*20;up+=Math.exp(-d*d*.16)*.6*(1-t/1.5)}
       const j=Math.max(0,Math.min(SH-1,((s-.2)/.72*SH)|0));buckets[col*SH+j].push(i,sy,up)}
-    for(let b=0;b<buckets.length;b++){const l=buckets[b];if(!l.length)continue;const c=RGB[(b/SH)|0],m=.70+.36*((b%SH)/(SH-1));g.fillStyle=`rgb(${Math.min(255,c[0]*m)|0},${Math.min(255,c[1]*m)|0},${Math.min(255,c[2]*m)|0})`;g.beginPath();
+    for(let b=0;b<buckets.length;b++){const l=buckets[b];if(!l.length)continue;const c=RGB[(b/SH)|0],m=.80+.28*((b%SH)/(SH-1));g.fillStyle=`rgb(${Math.min(255,c[0]*m)|0},${Math.min(255,c[1]*m)|0},${Math.min(255,c[2]*m)|0})`;g.beginPath();
       for(let n=0;n<l.length;n+=3){const i=l[n]*8,sy=l[n+1],h=q[i+7]-q[i+1],u=l[n+2]*h;const my0=(q[i+1]+q[i+7])/2,my1=(q[i+3]+q[i+5])/2;
         g.moveTo(ox+q[i]*k,oy+(my0+(q[i+1]-my0)*sy-u)*k);g.lineTo(ox+q[i+2]*k,oy+(my1+(q[i+3]-my1)*sy-u)*k);g.lineTo(ox+q[i+4]*k,oy+(my1+(q[i+5]-my1)*sy-u)*k);g.lineTo(ox+q[i+6]*k,oy+(my0+(q[i+7]-my0)*sy-u)*k);g.closePath()}g.fill()}
     if(wt>=4.2)g.drawImage(p.th,ox,oy,p.w*k,p.h*k);
