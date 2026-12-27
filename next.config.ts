@@ -1,25 +1,8 @@
-import type { NextConfig } from "next";
-import path from 'node:path';
-
-const vercel = process.env.YEBEHU_DEPLOYMENT_TARGET === 'vercel';
-
-const nextConfig: NextConfig = {
-  ...(vercel ? {
-    env: { NEXT_PUBLIC_DEPLOYMENT_TARGET: 'vercel' },
-    typescript: { tsconfigPath: 'tsconfig.vercel.json' },
-    webpack(config) {
-      config.resolve.alias['@yebehu/runtime'] = path.resolve('deployment/vercel/runtime.ts');
-      return config;
-    },
-    async headers() {
-      return [{ source: '/:path*', headers: [
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'X-Frame-Options', value: 'DENY' },
-        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-      ] }, { source: '/api/:path*', headers: [{ key: 'Cache-Control', value: 'private, no-store' }] }];
-    },
-  } satisfies Partial<NextConfig> : {}),
+import type { NextConfig } from 'next';
+const csp = ["default-src 'self'", "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''), "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "media-src 'self' blob:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"].join('; ');
+const base = [{ key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' }, { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=()' }, { key: 'Strict-Transport-Security', value: 'max-age=31536000' }];
+const config: NextConfig = {
+  poweredByHeader: false, serverExternalPackages: ['pg', 'web-push', 'sharp'], experimental: { optimizePackageImports: [] },
+  async headers() { return [{ source: '/:dir(stand|fonts)/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=2592000' }] }, { source: '/((?!embed).*)', headers: [...base, { key: 'Content-Security-Policy', value: csp + "; frame-ancestors 'none'" }] }, { source: '/embed/:path*', headers: [...base, { key: 'Content-Security-Policy', value: csp + '; frame-ancestors *' }] }]; },
 };
-
-export default nextConfig;
+export default config;

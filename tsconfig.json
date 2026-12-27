@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2017",
+    "target": "ES2022",
     "lib": [
       "dom",
       "dom.iterable",
@@ -17,6 +17,8 @@
     "isolatedModules": true,
     "jsx": "react-jsx",
     "incremental": true,
+    "allowImportingTsExtensions": true,
+    "noImplicitAny": true,
     "plugins": [
       {
         "name": "next"
@@ -24,10 +26,7 @@
     ],
     "paths": {
       "@/*": [
-        "./*"
-      ],
-      "@yebehu/runtime": [
-        "./lib/runtime.ts"
+        "./src/*"
       ]
     }
   },
@@ -36,8 +35,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

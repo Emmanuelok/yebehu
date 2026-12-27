@@ -1,0 +1,11 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { useGet } from '@/lib/api';
+import { pct } from '@/lib/say';
+import type { Ev } from './Tile';
+// find a question and take a side
+export function Pick({ choose, not = [], side = true, label = 'Find a question' }: { choose: (e: Ev, m: Ev['answers'][0], s: 'yes' | 'no') => void; not?: number[]; side?: boolean; label?: string }) {
+  const [q, set] = useState(''), [late, wait] = useState(''), [open, setOpen] = useState<number | null>(null); useEffect(() => { const t = setTimeout(() => wait(q.trim()), 200); return () => clearTimeout(t); }, [q]); const { data } = useGet<Ev[]>('/questions?limit=14&sort=' + (late.length > 1 ? 'hot&q=' + encodeURIComponent(late) : 'hot'));
+  const Row = ({ e, m }: { e: Ev; m: Ev['answers'][0] }) => <span className="pair" style={{ display: 'flex', gap: 4 }}>{side ? <><button className="y" onClick={() => choose(e, m, 'yes')}>Yes <span className="d h4">{Math.round(m.chance)}</span></button><button className="n" onClick={() => choose(e, m, 'no')}>No <span className="d h4">{100 - Math.round(m.chance)}</span></button></> : <button className="btn small" onClick={() => choose(e, m, 'yes')}>Choose</button>}</span>;
+  return <div><label className="field"><span className="sr">{label}</span><input type="search" value={q} onChange={(e) => set(e.target.value)} placeholder={label} /></label><div className="list picks">{data?.filter((e) => !not.includes(e.id)).map((e) => (e.kind === 'binary' ? <div key={e.id} className="row"><span className="grow b">{e.short}</span><Row e={e} m={e.answers[0]} /></div> : <div key={e.id}><button className="row b" style={{ width: '100%' }} onClick={() => setOpen(open === e.id ? null : e.id)} aria-expanded={open === e.id}><span className="grow">{e.short}</span><span className="btn small line">{e.answers.length} answers</span></button>{open === e.id && <div style={{ paddingTop: 8 }}>{[...e.answers].sort((a, b) => b.chance - a.chance).map((m) => <div key={m.id} className="row" style={{ padding: '4px 0 4px 14px' }}><span className="grow">{m.label} <span className="dim">{pct(m.chance)}%</span></span><Row e={e} m={m} /></div>)}</div>}</div>))}{data?.length === 0 && <p style={{ padding: '14px 0' }}>Nothing found.</p>}</div></div>;
+}

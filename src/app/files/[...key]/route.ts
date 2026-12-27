@@ -1,0 +1,2 @@
+import { get } from '@/server/files';
+export async function GET(_: Request, { params }: { params: Promise<{ key: string[] }> }) { const f = await get((await params).key.join('/')); if (!f) return new Response('Not here', { status: 404 }); return new Response(f.body, { headers: { 'content-type': f.mime, 'cache-control': 'public, max-age=31536000, immutable', 'x-content-type-options': 'nosniff', 'content-security-policy': "default-src 'none'; sandbox" } }); }

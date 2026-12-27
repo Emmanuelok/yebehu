@@ -1,0 +1,3 @@
+import Link from 'next/link';
+import { Fans } from '@/ui/Fans';
+export default function Nothing() { return <section className="duo" style={{ minHeight: '80svh' }}><div className="pink"><Fans label="Someone holding a card with a question mark" fans={[{ colour: 0, no: 404, name: 'Lost', card: '#faf9f4', big: '?' }]} crop={0.96} style={{ maxWidth: 560, margin: 'auto' }} /></div><div className="ink"><div className="gap"><h1 className="d h2">Page not found</h1><p className="lead">There is no page at this address.</p><div className="wraprow"><Link className="btn yes big" href="/questions">All questions</Link><Link className="btn white big" href="/">Front page</Link></div></div></div></section>; }

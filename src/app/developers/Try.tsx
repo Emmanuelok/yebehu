@@ -1,0 +1,4 @@
+'use client';
+import { useEffect, useState } from 'react';
+const T = [['Closing first', '/api/v1/questions?sort=closing&limit=2'], ['Check the log', '/api/v1/log/check'], ['Leaders', '/api/v1/leaders/profit?days=30']];
+export function Try({ base }: { base: string }) { const [i, set] = useState(0), [out, setOut] = useState(''); useEffect(() => { let on = true; setOut('…'); fetch(T[i][1]).then((r) => r.json()).then((j) => on && setOut(JSON.stringify(j, null, 2).slice(0, 1400))).catch(() => on && setOut('No answer.')); return () => { on = false; }; }, [i]); return <div className="ink" style={{ padding: 20, minWidth: 0 }}><div className="tabs" style={{ marginBottom: 12 }}>{T.map(([t], k) => <button key={t} aria-pressed={i === k} onClick={() => set(k)}>{t}</button>)}</div><p className="b s" style={{ overflowWrap: 'anywhere' }}>curl {base}{T[i][1]}</p><pre className="codeout">{out}</pre></div>; }
