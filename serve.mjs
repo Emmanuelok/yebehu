@@ -1,0 +1,7 @@
+// Temporary: serves the three looks while the platform is being built.
+import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {join,normalize,extname} from 'node:path';import {gzipSync} from 'node:zlib';
+const T={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.bin':'application/octet-stream','.woff2':'font/woff2','.mp4':'video/mp4','.json':'application/json','.jpg':'image/jpeg'};
+createServer(async(q,s)=>{let p=normalize(decodeURIComponent(new URL(q.url,'http://x').pathname));if(p=='/')p='/looks/stand.html';if(p.endsWith('/'))p+='index.html';if(p.includes('..'))return s.writeHead(400).end();
+ try{let b=await readFile(join(process.cwd(),'public',p));const e=extname(p),h={'Content-Type':T[e]||'application/octet-stream','Cache-Control':e=='.html'||e=='.js'?'no-cache':'public, max-age=3600','X-Robots-Tag':'noindex'};
+ if(e=='.mp4'&&q.headers.range){const m=/bytes=(\d+)-(\d*)/.exec(q.headers.range),a=+m[1],z=m[2]?+m[2]:b.length-1;s.writeHead(206,{...h,'Content-Range':`bytes ${a}-${z}/${b.length}`,'Accept-Ranges':'bytes'});return s.end(b.subarray(a,z+1))}
+ if(['.html','.js','.bin','.json'].includes(e)&&/gzip/.test(q.headers['accept-encoding']||'')){b=gzipSync(b);h['Content-Encoding']='gzip'}s.writeHead(200,h).end(b)}catch{s.writeHead(404,{'Content-Type':'text/plain'}).end('Not here')}}).listen(process.env.PORT||3000);

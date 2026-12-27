@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Yɛbɛhu: The Stand</title>
+<style>
+@font-face{font-family:"Yebehu Stand";src:url(f/stand-d.woff2);font-weight:900;font-display:block}
+@font-face{font-family:"Yebehu Text";src:url(f/text-500.woff2);font-weight:500}@font-face{font-family:"Yebehu Text";src:url(f/text-800.woff2);font-weight:800}
+:root{--ink:#16183a;--yes:#ffd60a;--no:#ff2f6d;--paper:#faf9f4;--blue:#243feb;--sky:#24beff}
+*{box-sizing:border-box;margin:0}html{background:var(--ink)}body{font:500 16px/1.35 "Yebehu Text",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit;text-decoration:none}:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+.d{font-family:"Yebehu Stand",Impact,sans-serif;font-weight:900;line-height:.86;letter-spacing:-.005em}
+.roof{position:fixed;z-index:9;inset:0 0 auto;height:60px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:26px;padding:0 22px}
+.roof .d{font-size:34px}.roof nav{display:flex;gap:22px;font-weight:800;font-size:15px}.roof .r{margin-left:auto;display:flex;gap:10px;align-items:center;font-weight:800}
+.seat{background:var(--paper);color:var(--ink);padding:7px 12px;font-size:14px}.cow{background:var(--yes);color:var(--ink);padding:7px 12px;font-size:14px}
+.hero{position:relative;height:100svh;min-height:600px;padding-top:60px;background:var(--ink)}
+#stand{position:absolute;inset:60px 0 58px;width:100%;height:calc(100% - 118px);touch-action:pan-y;cursor:pointer}
+.panel{position:absolute;left:22px;bottom:80px;width:min(470px,calc(100% - 44px));background:var(--paper);padding:20px 20px 18px}
+.panel h1{font-size:clamp(34px,3.5vw,50px);text-wrap:balance}.sub{font-size:13px;margin:10px 0 14px;opacity:.72}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px}.go button{display:flex;justify-content:space-between;align-items:center;padding:11px 14px 10px;font-size:38px}.go .y{background:var(--yes)}.go .n{background:var(--no);color:#fff}.go button:active{transform:translateY(3px)}.go small{font:800 13px "Yebehu Text"}
+.stake{display:flex;gap:6px;margin-bottom:8px}.stake button{flex:1;padding:8px 0;font-weight:800;font-size:14px;background:#e7e5dc}.stake button[aria-pressed=true]{background:var(--ink);color:#fff}
+.mine{margin-top:10px;font-size:14px;min-height:19px;font-weight:800}
+.views{position:absolute;right:22px;bottom:80px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}.views button{background:var(--ink);color:#fff;font-weight:800;padding:10px 14px;font-size:14px}.views button[aria-pressed=true]{background:var(--sky);color:var(--ink)}
+.boards{position:absolute;inset:auto 0 0;height:58px;background:#0b0c22;overflow:hidden;white-space:nowrap}.boards div{display:inline-flex;height:100%;align-items:center;animation:run 70s linear infinite}.boards:hover div{animation-play-state:paused}@keyframes run{to{transform:translateX(-50%)}}
+.boards button{color:#fff;font-size:26px;padding:0 20px;height:100%;border-right:3px solid #24264e}.boards b{color:var(--yes);font-weight:900;margin-left:10px}
+.labels{position:absolute;inset:60px 0 58px;pointer-events:none}.labels span{position:absolute;left:0;transform:translateY(-50%);background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:4px 10px 4px 22px}
+section{padding:84px 22px}.wrap{max-width:1380px;margin:auto}h2{font-size:clamp(56px,9vw,148px);margin-bottom:34px;text-wrap:balance}
+.qs{background:var(--blue);color:#fff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tile{background:var(--paper);color:var(--ink);text-align:left;display:flex;flex-direction:column;transition:transform .18s}.tile:hover{transform:translateY(-8px)}.tile canvas{width:100%;aspect-ratio:25/9;display:block;background:var(--ink)}.tile div{padding:14px 14px 13px;display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex:1}.tile .d{font-size:27px;line-height:.94}.tile b{font-size:46px}.tile i{font-style:normal;font-size:12px;opacity:.7;display:block;margin-bottom:7px}
+.ends{background:var(--yes)}.pit{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--ink);padding:4px}.pit canvas{width:100%;aspect-ratio:1.15;display:block}.key{display:flex;justify-content:space-between;font-weight:800;padding:12px 2px 0;font-size:15px}
+.tick{background:var(--no);color:#fff}.ticket{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1.6fr 1fr;max-width:980px}.ticket>div{padding:28px}.ticket>div+div{border-left:5px dotted var(--no);display:flex;flex-direction:column;justify-content:space-between}.ticket .big{font-size:clamp(70px,11vw,170px)}
+.pick{position:fixed;z-index:20;left:50%;bottom:0;transform:translateX(-50%);display:flex;background:#fff;font-weight:800;font-size:13px}.pick a{padding:8px 13px}.pick a.on{background:#111;color:#fff}
+@media(max-width:760px){.roof{height:52px;padding:0 14px}.roof nav,.seat{display:none}.hero{height:100svh;min-height:560px;padding-top:52px}#stand{inset:52px 0 0;height:calc(100% - 52px)}.panel{left:0;right:0;bottom:31px;width:100%;padding:16px 14px 13px}.panel h1{font-size:33px}.sub{margin:7px 0 10px}.views{right:10px;bottom:auto;top:64px;flex-direction:row}.views button{padding:8px 10px;font-size:13px}.boards{display:none}section{padding:56px 14px}.labels{inset:52px 0 0}.ticket{grid-template-columns:1fr}.ticket>div+div{border-left:0;border-top:5px dotted var(--no);gap:16px}.pick{width:100%;justify-content:center}.grid{grid-template-columns:1fr 1fr;gap:8px}.tile .d{font-size:22px}.tile b{font-size:34px}.tile div{padding:10px;flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.boards div{animation:none}}
+</style></head><body>
+<header class="roof"><a class="d" href="#top">yɛbɛhu</a><nav><a href="#questions">Questions</a><a href="#book">Order book</a><a href="#seat">My seat</a></nav><div class="r"><span class="seat" id="seatno">Row M, seat 41</span><span class="cow"><span id="bal">10,000</span> cowries</span></div></header>
+<main id="top"><div class="hero"><canvas id="stand" aria-label="A stadium stand where every person holds a card"></canvas><div class="labels" id="labels"></div>
+<div class="panel"><h1 class="d" id="q"></h1><p class="sub" id="sub"></p><div class="stake" id="stake"><button data-n="100">100</button><button data-n="500" aria-pressed="true">500</button><button data-n="2000">2,000</button></div><div class="go"><button class="y d" id="by">Yes <span id="py"></span></button><button class="n d" id="bn">No <span id="pn"></span></button></div><p class="mine" id="mine"></p></div>
+<div class="views" id="views"><button data-v="split" aria-pressed="true">The crowd</button><button data-v="line">Price</button><button data-v="race">Who’s ahead</button><button data-v="word">Big card</button></div>
+<div class="boards"><div id="boards"></div></div></div></main>
+<section class="qs" id="questions"><div class="wrap"><h2 class="d">Pick your stand</h2><div class="grid" id="grid"></div></div></section>
+<section class="ends" id="book"><div class="wrap"><h2 class="d">Two ends of the ground</h2><div class="pit"><canvas id="bids"></canvas><canvas id="asks"></canvas></div><div class="key"><span>Yes end: every card is ten shares waiting to buy</span><span>Sample orders</span><span>No end</span></div></div></section>
+<section class="tick" id="seat"><div class="wrap"><h2 class="d">Your seat is yours</h2><div class="ticket"><div><p>Block Yɛ, season one</p><p class="d big">M 41</p><p>Call it right and you move closer to the pitch.</p></div><div><p class="d" style="font-size:44px">Row M of 48</p><p>Friends sit together. School against school, town against town.</p></div></div></div></section>
+<div class="pick" id="pick"></div>
+<script type="module">
+import {Stand,letters,C} from './stand.js';import {Q,Market,sampleLine,looks} from './data.js';
+const $=s=>document.querySelector(s),st=new Stand($('#stand')),M=new Map(Q.map(q=>[q.id,new Market(q.yes)]));let q=Q[0],view='split',stake=500,bal=10000,me=[41,20];
+$('#pick').innerHTML=looks.map(([h,n])=>`<a href="${h}" class="${n=='The Stand'?'on':''}">${n}</a>`).join('');
+const TEAM=[C.yes,C.red,C.sky,C.green,C.orange,C.white,C.no],P=()=>Math.round(M.get(q.id).price());
+function pic(){const v=st.view,W=v.c1-v.c0+1,H=v.r1-v.r0+1,p=P(),tall=H>W;$('#labels').innerHTML='';
+  if(view=='word'){const L=letters(q.word,W,H,{size:tall?.5:.62,y:tall?.33:.42});return(x,y,c,r)=>L[r*W+c]?C.yes:C.blue}
+  if(view=='line'){const a=sampleLine(q,W);a[W-1]=p;return(x,y,c,r)=>{const h=(1-a[c]/100)*(tall?.58:.9)+.04,d=(y-h)*H;return Math.abs(d)<.9?C.white:d>0?C.yes:C.blue}}
+  if(view=='race'){const o=(q.out||[['Yes',p],['No',100-p]]).slice(0,7),mx=Math.max(...o.map(z=>z[1])),z=tall?.6:.78,box=$('#stand').getBoundingClientRect(),off=.03;$('#labels').innerHTML=o.map((e,i)=>`<span style="top:${((i+.5)/o.length*z+off)*100}%">${e[0]} ${q.out?e[1]:e[1]}%</span>`).join('');return(x,y)=>{const i=Math.floor((y-off)/z*o.length),f=((y-off)/z*o.length)%1;if(i<0||i>=o.length||f<.12||f>.88)return C.ink;return x<.16+o[i][1]/mx*.8?TEAM[i%7]:C.ink}}
+  const L=letters(p+'%',W,H,{size:tall?.36:.66,x:tall?.5:.62,y:tall?.3:.42});return(x,y,c,r)=>L[r*W+c]?C.ink:x<p/100?C.yes:C.no}
+function words(){$('#q').textContent=q.s;$('#sub').textContent=`${q.cat} · trading ends ${q.closes} · opening estimate`;const p=P();$('#py').textContent=p;$('#pn').textContent=100-p;$('#bal').textContent=bal.toLocaleString('en');const k=M.get(q.id);$('#mine').textContent=k.pos?`You hold ${Math.abs(k.pos)} ${k.pos>0?'Yes':'No'}. They pay ${(Math.abs(k.pos)*100).toLocaleString('en')} if you’re right.`:'';}
+function draw(o){words();st.show(pic(),o);$('#views [data-v=race]').hidden=!q.out}
+function buy(s){const k=M.get(q.id);let n=0;while(k.cost(s,n+1)<=Math.min(stake,bal)&&n<400)n++;if(!n)return;bal-=k.buy(s,n);if(view=='word'||view=='race')setView('split',1);draw({from:me});st.wave()}
+function setView(v,quiet){view=v;document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==v));if(!quiet)draw()}
+$('#by').onclick=()=>buy(1);$('#bn').onclick=()=>buy(-1);$('#views').onclick=e=>e.target.dataset.v&&setView(e.target.dataset.v);
+$('#stake').onclick=e=>{if(e.target.dataset.n){stake=+e.target.dataset.n;document.querySelectorAll('#stake button').forEach(b=>b.setAttribute('aria-pressed',b==e.target))}};
+$('#stand').onclick=e=>{const s=st.poke(e.clientX,e.clientY);if(s){me=[s.c,s.r];st.mark(s.c,s.r);$('#seatno').textContent='Row '+String.fromCharCode(65+(st.view.r1-s.r)%26)+', seat '+(s.c-st.view.c0+1)}};
+let lp=0;$('#stand').onpointermove=e=>{const n=performance.now();if(e.pointerType=='mouse'&&n-lp>260){lp=n;st.poke(e.clientX,e.clientY)}};
+function pick(id){q=Q.find(z=>z.id==id);setView('word',1);draw();clearTimeout(pick.t);pick.t=setTimeout(()=>{if(q.id==id&&view=='word')setView('split')},2300);scrollTo({top:0,behavior:'smooth'})}
+$('#boards').innerHTML=(Q.map(z=>`<button class="d" data-id="${z.id}">${z.s}<b>${z.yes}</b></button>`).join('')).repeat(2);$('#boards').onclick=e=>{const b=e.target.closest('button');b&&pick(b.dataset.id)};
+function cards(cv,W,H,f){const d=Math.min(2,devicePixelRatio||1),b=cv.getBoundingClientRect();cv.width=b.width*d;cv.height=b.height*d;const g=cv.getContext('2d'),w=cv.width/W,h=cv.height/H;let s=9;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let r=0;r<H;r++)for(let c=0;c<W;c++){const k=f(c,r);if(!k)continue;g.save();g.translate((c+.5)*w,(r+.5)*h);g.rotate((R()-.5)*.16);g.fillStyle=k;g.fillRect(-w*.44,-h*.42,w*.88,h*.84);g.fillStyle=`rgba(22,24,58,${R()*.16})`;g.fillRect(-w*.44,-h*.42,w*.88,h*.84);g.restore()}}
+$('#grid').innerHTML=Q.map(z=>`<button class="tile" data-id="${z.id}"><canvas></canvas><div><span><i>${z.cat} · ${z.closes}</i><span class="d">${z.s}</span></span><b class="d">${z.yes}</b></div></button>`).join('');$('#grid').onclick=e=>{const b=e.target.closest('.tile');b&&pick(b.dataset.id)};
+function flats(){document.querySelectorAll('.tile').forEach(t=>{const z=Q.find(a=>a.id==t.dataset.id);cards(t.querySelector('canvas'),25,9,c=>c<z.yes/4?'#ffd60a':'#ff2f6d')});let a=[34,29,31,24,22,17,19,13,11,8,6,4],b=[28,33,26,27,19,21,14,12,9,9,5,3];cards($('#bids'),36,12,(c,r)=>35-c<a[r]?'#ffd60a':'#24264e');cards($('#asks'),36,12,(c,r)=>c<b[r]?'#ff2f6d':'#24264e')}
+const plate=()=>innerWidth<innerHeight*.95?'stand-tall':'stand-wide';
+await Promise.all([document.fonts.load('900 40px "Yebehu Stand"'),st.load(plate())]);
+async function size(){st.anchor=innerWidth<761?0:.35;await st.fit(plate());const v=st.view;if(me[0]<v.c0||me[0]>v.c1||me[1]>v.r1)me=[Math.round((v.c0+v.c1)/2)+6,v.r1-18];st.mark(...me);draw()}
+await size();{const v=st.view,W=v.c1-v.c0+1,H=v.r1-v.r0+1,tall=H>W,L=letters('YƐBƐHU',W,H,{size:tall?.4:.62,y:tall?.3:.42});st.show((x,y,c,r)=>L[r*W+c]?C.yes:C.blue,{speed:30});words();setTimeout(()=>{if(!pick.t)draw()},3000);setTimeout(()=>st.wave(),5600)}
+flats();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();flats()},200)});setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.6)st.wave()},14000);
+</script></body></html>
