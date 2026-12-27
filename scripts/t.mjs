@@ -1,2 +1,0 @@
-import { migrate } from '../src/server/migrate.ts'; import { pool } from '../src/server/db.ts';
-console.log(await migrate()); console.log((await pool.query(`select table_name from information_schema.tables where table_schema='public' order by 1`)).rows.map(r=>r.table_name).join(' ')); console.log((await pool.query(`select column_name,data_type from information_schema.columns where table_name='user'`)).rows.map(r=>r.column_name+':'+r.data_type).join(' ')); await pool.end();
