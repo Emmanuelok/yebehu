@@ -95,3 +95,4 @@ main:has(.bare){padding-top:0;min-height:0}body:has(.bare){padding-bottom:0;back
 @media(max-width:900px){.fairsteps{grid-template-columns:1fr 1fr}.fairsteps .d:first-child{font-size:96px}.plain>div{grid-template-columns:1fr;gap:8px}}@media(max-width:620px){.fairsteps{grid-template-columns:1fr}.api>div{grid-template-columns:1fr;gap:4px}}
 .autocopy.paper{background:var(--paper)}
 .picks .pair button{gap:7px}
+.makeform .h2{font-size:clamp(40px,4.4vw,62px)}
