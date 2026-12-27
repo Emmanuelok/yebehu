@@ -14,7 +14,7 @@ export class Stand{
     Object.assign(p,{r0,r1,c0:c0,c1:c1});return this.cache[name]=p}
   async fit(name){
     const p=await this.load(name),old=this.p;this.p=p;const dpr=Math.min(devicePixelRatio||1,2),b=this.cv.getBoundingClientRect();this.cv.width=Math.round(b.width*dpr);this.cv.height=Math.round(b.height*dpr);
-    const k=Math.max(this.cv.width/p.w,this.cv.height/p.h);this.k=k;this.ox=(this.cv.width-p.w*k)/2;this.oy=(this.cv.height-p.h*k)*(this.anchor??.5);
+    const k=Math.max(this.cv.width/p.w,this.cv.height/p.h);this.k=k;this.ox=(this.cv.width-p.w*k)/2;this.oy=(this.cv.height-p.h*k)*(this.anchor??.5);if(this.sky!=null){let t=1e9;for(let i=0;i<p.n;i++)t=Math.min(t,p.q[i*8+1]);this.oy=Math.max(this.sky*dpr-t*k,(this.floor??0)*dpr+this.cv.height*0-p.h*k+this.cv.height*(this.floor?0:1))}
     if(old!==p){this.cur=new Uint8Array(p.n).fill(C.ink);this.to=new Uint8Array(p.n).fill(C.ink);this.at=new Float32Array(p.n).fill(-1e9);this.ids=new Map;for(let i=0;i<p.n;i++)this.ids.set(p.r[i]*256+p.c[i],i)}
     this.ground=document.createElement('canvas');this.ground.width=this.cv.width;this.ground.height=this.cv.height;const g=this.ground.getContext('2d');g.drawImage(p.im,this.ox,this.oy,p.w*k,p.h*k);
     // which seats are inside the frame

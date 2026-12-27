@@ -49,7 +49,7 @@ function pic(){const v=st.view,W=v.c1-v.c0+1,H=v.r1-v.r0+1,p=P(),tall=H>W;$('#la
   if(view=='race'){const o=(q.out||[['Yes',p],['No',100-p]]).slice(0,7),mx=Math.max(...o.map(z=>z[1])),z=tall?.52:.54,top=2,h=Math.max(3,Math.floor(H*z/o.length)),x0=tall?.02:.015,cv=$('#stand'),k=1/Math.min(devicePixelRatio||1,2);
     $('#labels').innerHTML=o.map((e,i)=>{const r=v.r1-(top+i*h+(h-1)/2|0),id=st.ids.get(r*256+v.c0+Math.round(W*(x0+.01)));const y=id==null?0:(st.oy+(st.p.q[id*8+1]+st.p.q[id*8+7])/2*st.k)*k;return`<span style="top:${y}px">${e[0]} <b>${e[1]}%</b></span>`}).join('');
     return(x,y,c,r)=>{const i=Math.floor((r-top)/h),f=(r-top)%h;if(r<top||i>=o.length||f>=h-1)return C.ink;return x<.17+o[i][1]/mx*.8?TEAM[i%7]:C.ink}}
-  const L=letters(p+'%',W,H,{size:tall?.36:.66,x:tall?.5:.62,y:tall?.3:.42});return(x,y,c,r)=>L[r*W+c]?C.ink:x<p/100?C.yes:C.no}
+  const L=letters(p+'%',W,H,{size:tall?.46:.66,x:tall?.5:.62,y:tall?.33:.42});return(x,y,c,r)=>L[r*W+c]?C.ink:x<p/100?C.yes:C.no}
 function words(){$('#q').textContent=q.s;$('#sub').textContent=`${q.cat} · trading ends ${q.closes} · opening estimate`;const p=P();$('#py').textContent=p;$('#pn').textContent=100-p;$('#bal').textContent=bal.toLocaleString('en');const k=M.get(q.id);$('#mine').textContent=k.pos?`You hold ${Math.abs(k.pos)} ${k.pos>0?'Yes':'No'}. They pay ${(Math.abs(k.pos)*100).toLocaleString('en')} if you’re right.`:'';}
 function draw(o){words();st.show(pic(),o);$('#views [data-v=race]').hidden=!q.out}
 function buy(s){const k=M.get(q.id);let n=0;while(k.cost(s,n+1)<=Math.min(stake,bal)&&n<400)n++;if(!n)return;bal-=k.buy(s,n);if(view=='word'||view=='race')setView('split',1);draw({from:me});st.wave()}
@@ -65,7 +65,7 @@ $('#grid').innerHTML=Q.map(z=>`<button class="tile" data-id="${z.id}"><canvas></
 function flats(){document.querySelectorAll('.tile').forEach(t=>{const z=Q.find(a=>a.id==t.dataset.id);cards(t.querySelector('canvas'),25,9,c=>c<z.yes/4?'#ffd60a':'#ff2f6d')});let a=[34,29,31,24,22,17,19,13,11,8,6,4],b=[28,33,26,27,19,21,14,12,9,9,5,3];cards($('#bids'),36,12,(c,r)=>35-c<a[r]?'#ffd60a':'#24264e');cards($('#asks'),36,12,(c,r)=>c<b[r]?'#ff2f6d':'#24264e')}
 const plate=()=>innerWidth<innerHeight*.95?'stand-tall':'stand-wide';
 await Promise.all([document.fonts.load('900 40px "Yebehu Stand"'),st.load(plate())]);
-async function size(){st.anchor=innerWidth<761?0:.35;await st.fit(plate());const v=st.view;if(me[0]<v.c0||me[0]>v.c1||me[1]>v.r1)me=[Math.round((v.c0+v.c1)/2)+6,v.r1-18];st.mark(...me);draw()}
+async function size(){const ph=innerWidth<761;st.anchor=.35;st.sky=ph?58:null;st.floor=ph?$('.panel').getBoundingClientRect().top-$('#stand').getBoundingClientRect().top+10:0;await st.fit(plate());const v=st.view;if(me[0]<v.c0||me[0]>v.c1||me[1]>v.r1)me=[Math.round((v.c0+v.c1)/2)+6,v.r1-18];st.mark(...me);draw()}
 await size();{const v=st.view,W=v.c1-v.c0+1,H=v.r1-v.r0+1,tall=H>W,L=letters('YƐBƐHU',W,H,{size:tall?.4:.62,y:tall?.3:.42});st.show((x,y,c,r)=>L[r*W+c]?C.yes:C.blue,{speed:30});words();setTimeout(()=>{if(!pick.t)draw()},3000);setTimeout(()=>st.wave(),5600)}
 flats();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();flats()},200)});setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.6)st.wave()},14000);
 </script></body></html>
