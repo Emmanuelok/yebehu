@@ -5,7 +5,7 @@ import { Provider } from '@/ui/me';
 import { Foot, Header } from '@/ui/Header';
 import { meOf } from '@/server/me';
 import { aiReady } from '@/server/ai';
-export const metadata: Metadata = { metadataBase: new URL(process.env.PUBLIC_URL ?? 'http://localhost:3000'), title: { default: 'Yɛbɛhu: we shall see', template: '%s · Yɛbɛhu' }, description: 'Ghana’s crowd calls what happens next. Football, prices, music, schools and politics, played with free cowries.', applicationName: 'Yɛbɛhu', manifest: '/manifest.webmanifest', icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192' }], apple: '/icon-180.png' }, openGraph: { siteName: 'Yɛbɛhu', type: 'website', images: ['/og/home'] }, twitter: { card: 'summary_large_image' } };
+export const metadata: Metadata = { metadataBase: new URL(process.env.PUBLIC_URL ?? 'http://localhost:3000'), title: { default: 'Yɛbɛhu: we shall see', template: '%s · Yɛbɛhu' }, description: 'Ghana’s crowd calls what happens next. Football, prices, music, schools and politics, played with free cowries.', applicationName: 'Yɛbɛhu', icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }, { url: '/icon-192.png', sizes: '192x192' }], apple: '/icon-180.png' }, openGraph: { siteName: 'Yɛbɛhu', type: 'website', images: ['/og/home'] }, twitter: { card: 'summary_large_image' } };
 export const viewport: Viewport = { themeColor: '#16183a', width: 'device-width', initialScale: 1, viewportFit: 'cover' };
 export default async function Root({ children }: { children: React.ReactNode }) {
   const h = await headers(), me = (await meOf(new Headers(h))) as any, c = await cookies(), low = me?.settings?.low_data ?? (c.get('low')?.value === '1' || h.get('save-data') === 'on');

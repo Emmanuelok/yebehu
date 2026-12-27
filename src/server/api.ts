@@ -34,6 +34,7 @@ on('GET', '/log/check', 'any', 'Checks that the public log of results has not be
 on('GET', '/duels/:code', 'any', 'A duel.', async (c) => { const d = await play.readDuel(c.params.code); if (!d) throw new Refuse('not_found', 'That duel isn’t here.'); return d; });
 on('POST', '/combo/price', 'any', 'What a combo would pay.', (c) => play.priceCombo(c.body.picks), 'picks: [{market, side}]');
 on('GET', '/hello', 'any', '', async (c) => (await import('./me.ts')).meOf(c.req.headers));
+on('POST', '/oops', 'any', '', async (c) => { if (await limited('oops:' + ip(c.req.headers), 20, 3600)) return { ok: true }; const b = c.body; console.error('page', String(b.at ?? '').slice(0, 200), String(b.say ?? '').slice(0, 300), String(b.where ?? '').slice(0, 900).replace(/\n\s*/g, ' < ')); return { ok: true }; });
 // your own
 on('GET', '/me', 'read', 'Your cowries, shares and orders.', async (c) => ({ handle: c.user!.handle, ...(await reads.portfolio(c.me)) }));
 on('GET', '/me/ledger', 'read', 'Every cowry in and out.', (c) => reads.ledgerOf(c.me, 1000));
