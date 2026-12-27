@@ -158,3 +158,9 @@ for q in o:
     out.append(x)
 json.dump(out,open('/home/claude/app/data/questions.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(out),set(q['category'] for q in out)); print([q['void_rule'] for q in out[:4]]); print(max(len(q['word']) for q in out)); print([ (q['slug'],q['early']) for q in out if q['early']][:3])
+# The plainer short names chosen on Dec 27, 2026.
+p={r['slug']:r for r in json.load(open('/home/claude/app/data/plain.json'))};q=json.load(open('/home/claude/app/data/questions.json'))
+for x in q:
+    for k in('short','title'):
+        if k in p.get(x['slug'],{}): x[k]=p[x['slug']][k][1]
+json.dump(q,open('/home/claude/app/data/questions.json','w'),ensure_ascii=False,separators=(',',':'))

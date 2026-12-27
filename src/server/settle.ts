@@ -84,7 +84,7 @@ export async function finalise(eventId: number, by = 'clock'): Promise<boolean> 
     await q.query(`update events set status=$2, settled_at=now() where id=$1`, [eventId, v ? 'void' : 'settled']); await q.query(`update resolutions set status='final' where id=$1`, [r.id]); await q.query(`update robots set status='done' where event_id=$1 and status<>'done'`, [eventId]); await q.query(`update duels set status='expired' where event_id=$1 and status='open'`, [eventId]);
     if (!v) await scoreForecasts(q, event, markets, out as Record<string, 'yes' | 'no'>);
     await audit(q, by, v ? 'cancelled' : 'settled', eventId, { outcome: out, people: paid.size, paid: [...paid.values()].reduce((a, p) => a + p.pay, 0) });
-    for (const [u, t] of paid) await notify(q, u, 'result', v ? `${event.short} was cancelled` : t.pay > t.cost ? `You called it: ${event.short}` : `Settled: ${event.short}`, v ? `Your ${t.cost.toLocaleString('en')} cowries are back.` : t.pay ? `${t.pay.toLocaleString('en')} cowries paid in.` : 'Not this time.', '/q/' + event.slug);
+    for (const [u, t] of paid) await notify(q, u, 'result', v ? `${event.short} was cancelled` : t.pay > t.cost ? `You were right: ${event.short}` : `Settled: ${event.short}`, v ? `Your ${t.cost.toLocaleString('en')} cowries are back.` : t.pay ? `${t.pay.toLocaleString('en')} cowries paid in.` : 'Your shares paid nothing.', '/q/' + event.slug);
     await tell(q, { t: 'event', e: eventId, d: { status: v ? 'void' : 'settled' } }); return true;
   });
 }
@@ -110,6 +110,6 @@ export async function settleCombos(): Promise<number> {
     if (!lost && open) return; const voided = !lost && legs.every((l) => ms.get(l.market)!.result === 'void'), pay = lost ? 0 : voided ? x.stake : Math.max(x.stake, Math.floor(x.payout * back));
     const held = (await one<Row>(`select cash from ledger_accounts where kind='combo' and ref=$1`, [String(x.id)], q))!.cash;
     await post(q, 'combo', String(x.id), [['combo', x.id, -held], ['person', x.user_id, pay], ['mint', 'play', held - pay]]); await q.query('update profiles set realized=realized+$2 where user_id=$1', [x.user_id, pay - x.stake]);
-    await q.query('update combos set status=$2, paid=$3, done_at=now() where id=$1', [x.id, lost ? 'lost' : voided ? 'void' : 'won', pay]); await notify(q, x.user_id, 'combo', lost ? 'Your combo missed' : voided ? 'Your combo was cancelled' : `Your combo came in: ${pay.toLocaleString('en')} cowries`, `${legs.length} picks`, '/seat'); done++; });
+    await q.query('update combos set status=$2, paid=$3, done_at=now() where id=$1', [x.id, lost ? 'lost' : voided ? 'void' : 'won', pay]); await notify(q, x.user_id, 'combo', lost ? 'Your combo lost' : voided ? 'Your combo was cancelled' : `Your combo won: ${pay.toLocaleString('en')} cowries`, `${legs.length} picks`, '/seat'); done++; });
   return done;
 }
