@@ -6,7 +6,7 @@ import { ago, date, left, n, pct, signed, time } from '@/lib/say';
 import { useMe } from '@/ui/me';
 import { Empty, Flip, share } from '@/ui/parts';
 import { SeatView } from '@/ui/SeatView';
-import { Fans } from '@/ui/Fans';
+import { against, Fans } from '@/ui/Fans';
 import { Record1 } from '@/ui/Record';
 const TABS = [['shares', 'Shares'], ['orders', 'Waiting'], ['combos', 'Combos'], ['duels', 'Duels'], ['record', 'My record'], ['ledger', 'Every cowry']];
 export function Seat({ first, tab: t0 }: { first: any; tab: string }) {
@@ -23,5 +23,5 @@ export function Seat({ first, tab: t0 }: { first: any; tab: string }) {
       {tab === 'record' && <Record1 t={x.t} />}
       {tab === 'ledger' && <><div className="row" style={{ marginBottom: 10 }}><p className="grow lead">Every cowry in and out.</p><a className="btn small" href="/export/cowries.csv" download>Download it</a></div><div className="list">{x.l.map((l: any) => <div key={l.id} className="row"><span className="grow b">{({ welcome: 'Welcome', refill: 'Weekly refill', 'carry over': 'Carried over from your guest seat', trade: 'Trade', combo: 'Combo', payout: 'Paid out', settle: 'Paid out', bond: 'Challenge deposit' } as any)[l.kind] ?? l.kind}{l.note ? <span className="s dim"> {l.note}</span> : ''}</span><span className="s dim">{ago(l.at)}</span><span className={'d h4 num ' + (l.amount >= 0 ? 'up' : 'down')}>{signed(l.amount)}</span></div>)}</div></>}
     </div></section>
-    <section className="duo"><div className={me.colour === 4 || me.colour === 3 ? "yellow" : "sky"}><Fans label={`${me.handle} from behind, holding a card`} fans={[{ name: me.guest ? 'Guest' : me.handle, no: me.seat_col, colour: me.colour, card: '#ffd60a', big: signed(p.profit).replace('−', '-'), small: 'Since I sat down' }]} style={{ maxWidth: 560, margin: 'auto' }} crop={0.96} /></div><div className="blue"><div className="gap"><h2 className="d h2">Better together</h2><p className="lead">{x.g.length ? `You sit in ${x.g.map((g: any) => g.name).join(', ')}.` : 'Sit with friends, your old school or your town, and see who calls it best.'}</p><div><Link className="btn white big" href="/stands">{x.g.length ? 'Go to the stands' : 'Start a stand'}</Link></div></div></div></section></>;
+    <section className="duo"><div className={against(me.colour)}><Fans label={`${me.handle} from behind, holding a card`} fans={[{ name: me.guest ? 'Guest' : me.handle, no: me.seat_col, colour: me.colour, card: '#ffd60a', big: signed(p.profit).replace('−', '-'), small: 'Since I sat down' }]} style={{ maxWidth: 560, margin: 'auto' }} crop={0.96} /></div><div className="blue"><div className="gap"><h2 className="d h2">Better together</h2><p className="lead">{x.g.length ? `You sit in ${x.g.map((g: any) => g.name).join(', ')}.` : 'Sit with friends, your old school or your town, and see who calls it best.'}</p><div><Link className="btn white big" href="/stands">{x.g.length ? 'Go to the stands' : 'Start a stand'}</Link></div></div></div></section></>;
 }
